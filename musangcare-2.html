@@ -1,0 +1,1175 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Musangcare — Hada Labo Gokujyun Ultimate Moisturizing Lotion</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Josefin+Sans:wght@200;300;400;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+:root{
+  --cream:#F8F5F0;
+  --silk:#EDE6D6;
+  --pearl:#F9F7F2;
+  --ivory:#FEFCF8;
+  --rg:#C4A882;
+  --rg-d:#9B7D57;
+  --rg-l:#DEC9AA;
+  --charcoal:#27211E;
+  --mid:#5A524B;
+  --muted:#8A7E76;
+  --pale:#C8BCB0;
+  --white:#FFFFFF;
+  --green:#3DAA6A;
+  --blue:#4FA8D5;
+  --orange:#E07A30;
+}
+html{scroll-behavior:smooth;}
+body{font-family:'Josefin Sans',sans-serif;background:var(--cream);color:var(--charcoal);overflow-x:hidden;}
+
+/* ── NAV ── */
+nav{
+  position:fixed;top:0;width:100%;z-index:999;
+  padding:1.4rem 5rem;
+  display:flex;align-items:center;justify-content:space-between;
+  background:rgba(248,245,240,0.92);
+  backdrop-filter:blur(18px);
+  border-bottom:1px solid rgba(196,168,130,0.18);
+}
+.nav-brand{display:flex;flex-direction:column;gap:0.15rem;text-decoration:none;}
+.nav-name{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.6rem;font-weight:500;letter-spacing:0.18em;
+  color:var(--charcoal);line-height:1;
+}
+.nav-name span{color:var(--rg);}
+.nav-tagline{font-size:0.5rem;letter-spacing:0.45em;text-transform:uppercase;color:var(--muted);}
+.nav-links{display:flex;gap:2.8rem;}
+.nav-links a{
+  font-size:0.6rem;letter-spacing:0.3em;text-transform:uppercase;
+  color:var(--muted);text-decoration:none;transition:color .3s;
+}
+.nav-links a:hover{color:var(--rg);}
+.nav-pill{
+  font-size:0.55rem;letter-spacing:0.22em;text-transform:uppercase;
+  border:1px solid rgba(196,168,130,0.45);color:var(--rg);
+  padding:.4rem 1.1rem;
+}
+
+/* ── HERO ── */
+.hero{
+  min-height:100vh;
+  display:grid;grid-template-columns:1fr 1fr;
+  align-items:center;
+  padding:9rem 5rem 5rem;
+  position:relative;overflow:hidden;
+}
+.hero-bg-wash{
+  position:absolute;top:-5%;right:-12%;
+  width:72vw;height:115vh;
+  background:radial-gradient(ellipse at 55% 42%,
+    rgba(196,168,130,0.16) 0%,
+    rgba(222,201,170,0.07) 50%,
+    transparent 72%);
+  pointer-events:none;
+}
+.hero-bg-text{
+  position:absolute;bottom:3rem;left:4rem;
+  font-family:'Cormorant Garamond',serif;
+  font-size:18rem;font-weight:300;line-height:1;
+  color:rgba(196,168,130,0.05);pointer-events:none;
+  letter-spacing:-0.04em;white-space:nowrap;
+}
+.hero-left{position:relative;z-index:3;}
+
+.eyebrow{display:flex;align-items:center;gap:1rem;margin-bottom:1.6rem;}
+.eyebrow-line{width:38px;height:1px;background:var(--rg);}
+.eyebrow-txt{font-size:0.58rem;letter-spacing:0.5em;text-transform:uppercase;color:var(--rg);}
+
+.hero-title{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(3rem,5.5vw,5.4rem);
+  font-weight:300;line-height:1.06;
+  color:var(--charcoal);margin-bottom:.7rem;
+}
+.hero-title em{font-style:italic;color:var(--rg);}
+.hero-sub{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.15rem;font-weight:300;font-style:italic;
+  color:var(--muted);margin-bottom:2.5rem;letter-spacing:.03em;
+}
+.hero-badges{display:flex;gap:.7rem;flex-wrap:wrap;margin-bottom:2.8rem;}
+.badge{
+  font-size:.52rem;letter-spacing:.22em;text-transform:uppercase;
+  padding:.32rem .95rem;
+  border:1px solid rgba(196,168,130,.32);
+  color:var(--rg-d);background:rgba(196,168,130,.07);
+}
+.hero-desc{
+  font-size:.7rem;letter-spacing:.1em;line-height:2.15;
+  color:var(--muted);max-width:390px;margin-bottom:3.2rem;
+}
+.hero-cta{display:flex;gap:1.2rem;align-items:center;}
+.btn-dark{
+  display:inline-block;padding:1rem 3rem;
+  background:var(--charcoal);color:var(--cream);
+  font-size:.6rem;letter-spacing:.32em;text-transform:uppercase;
+  text-decoration:none;border:none;cursor:pointer;
+  transition:background .4s;
+}
+.btn-dark:hover{background:var(--rg);}
+.btn-ghost{
+  display:inline-block;padding:1rem 2.2rem;
+  border:1px solid var(--rg);color:var(--rg);
+  font-size:.6rem;letter-spacing:.3em;text-transform:uppercase;
+  text-decoration:none;background:transparent;cursor:pointer;
+  transition:all .4s;
+}
+.btn-ghost:hover{background:var(--rg);color:var(--white);}
+
+/* hero right – product stage */
+.hero-right{display:flex;align-items:center;justify-content:center;position:relative;z-index:3;}
+.stage{position:relative;width:440px;height:560px;display:flex;align-items:center;justify-content:center;}
+.stage-glow{
+  position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+  width:380px;height:380px;border-radius:50%;
+  background:radial-gradient(ellipse,rgba(196,168,130,.22) 0%,rgba(222,201,170,.1) 50%,transparent 75%);
+}
+.stage-ring{
+  position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+  width:320px;height:320px;border-radius:50%;
+  border:1px solid rgba(196,168,130,.22);
+}
+.stage-ring2{
+  position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+  width:375px;height:375px;border-radius:50%;
+  border:1px dashed rgba(196,168,130,.1);
+}
+.product-float{
+  position:relative;z-index:4;
+  animation:floatY 7s ease-in-out infinite;
+}
+.product-float img{
+  width:260px;height:auto;
+  filter:drop-shadow(0 40px 72px rgba(39,34,32,.22));
+}
+@keyframes floatY{0%,100%{transform:translateY(0);}50%{transform:translateY(-18px);}}
+
+.fbadge{
+  position:absolute;z-index:5;
+  background:var(--white);
+  border:1px solid rgba(196,168,130,.3);
+  padding:.65rem 1.15rem;
+  box-shadow:0 8px 28px rgba(39,34,32,.07);
+  animation:floatY 7s ease-in-out infinite;
+}
+.fb1{top:10%;left:2%;animation-delay:1.5s;}
+.fb2{bottom:15%;right:2%;animation-delay:.8s;}
+.fb3{top:42%;right:4%;animation-delay:2.3s;}
+.fb-lbl{font-size:.5rem;letter-spacing:.25em;text-transform:uppercase;color:var(--muted);margin-bottom:.15rem;}
+.fb-val{font-family:'Cormorant Garamond',serif;font-size:1.05rem;color:var(--charcoal);}
+
+/* ── MARQUEE ── */
+.marquee-bar{padding:1.25rem 0;background:var(--charcoal);overflow:hidden;}
+.marquee-track{
+  display:flex;gap:3.5rem;white-space:nowrap;
+  animation:mq 26s linear infinite;
+}
+.marquee-track span{font-size:.56rem;letter-spacing:.38em;text-transform:uppercase;color:rgba(248,245,240,.38);flex-shrink:0;}
+.marquee-track .gem{color:var(--rg);font-size:.45rem;}
+@keyframes mq{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+
+/* ── COMMON ── */
+.s-lbl{
+  font-size:.56rem;letter-spacing:.45em;text-transform:uppercase;
+  color:var(--rg);display:flex;align-items:center;gap:1rem;margin-bottom:1.2rem;
+}
+.s-lbl::before{content:'';width:34px;height:1px;background:var(--rg);}
+.s-title{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(2rem,3.2vw,3rem);font-weight:300;line-height:1.2;
+  color:var(--charcoal);
+}
+.s-title em{font-style:italic;color:var(--rg);}
+
+/* ── PRODUCT INTRO ── */
+.intro-section{
+  padding:9rem 5rem;
+  display:grid;grid-template-columns:1fr 1.1fr;
+  gap:7rem;align-items:center;
+}
+.intro-left .s-title{margin-bottom:2.2rem;}
+.intro-p{font-size:.69rem;letter-spacing:.1em;line-height:2.2;color:var(--muted);margin-bottom:1.5rem;}
+
+.spec-grid{
+  display:grid;grid-template-columns:1fr 1fr;gap:0;
+  margin-top:3rem;border-top:1px solid rgba(196,168,130,.2);
+}
+.spec{padding:1.4rem 0;border-bottom:1px solid rgba(196,168,130,.18);}
+.spec:nth-child(odd){padding-right:1.8rem;border-right:1px solid rgba(196,168,130,.18);}
+.spec:nth-child(even){padding-left:1.8rem;}
+.spec-k{font-size:.52rem;letter-spacing:.28em;text-transform:uppercase;color:var(--rg);margin-bottom:.45rem;}
+.spec-v{font-family:'Cormorant Garamond',serif;font-size:1rem;color:var(--charcoal);}
+
+.intro-right{position:relative;display:flex;align-items:center;justify-content:center;}
+.intro-product-box{
+  position:relative;width:340px;height:450px;
+  display:flex;align-items:center;justify-content:center;
+  overflow:hidden;
+}
+.ipb-bg{
+  position:absolute;inset:0;
+  background:linear-gradient(145deg,var(--silk) 0%,var(--pearl) 60%,rgba(196,168,130,.12) 100%);
+}
+.ipb-kana{
+  position:absolute;right:-1.2rem;top:50%;transform:translateY(-50%);
+  font-family:'Cormorant Garamond',serif;
+  font-size:9rem;font-weight:300;color:rgba(196,168,130,.1);
+  writing-mode:vertical-rl;z-index:1;line-height:1;
+}
+.ipb-img{position:relative;z-index:2;}
+.ipb-img img{width:210px;filter:drop-shadow(0 24px 48px rgba(39,34,32,.18));}
+
+/* ── INGREDIENTS (dark) ── */
+.ing-section{
+  padding:9rem 5rem;background:var(--charcoal);color:var(--cream);
+  position:relative;overflow:hidden;
+}
+.ing-section::before{
+  content:'極潤';
+  position:absolute;right:-2rem;top:50%;transform:translateY(-55%);
+  font-family:'Cormorant Garamond',serif;
+  font-size:30rem;font-weight:300;line-height:1;
+  color:rgba(255,255,255,.022);pointer-events:none;white-space:nowrap;
+}
+.ing-inner{
+  display:grid;grid-template-columns:1fr 1.2fr;
+  gap:7rem;position:relative;z-index:2;align-items:start;
+}
+.ing-left .s-lbl{color:var(--rg-l);}
+.ing-left .s-lbl::before{background:var(--rg-l);}
+.ing-left .s-title{color:var(--cream);margin-bottom:1.8rem;}
+.ing-left .s-title em{color:var(--rg-l);}
+.ing-lead{font-size:.68rem;letter-spacing:.1em;line-height:2.2;color:rgba(248,245,240,.52);margin-bottom:3.5rem;}
+.big-stats{display:flex;gap:3.5rem;}
+.bsn{font-family:'Cormorant Garamond',serif;font-size:3.2rem;font-weight:300;color:var(--rg-l);line-height:1;}
+.bsl{font-size:.52rem;letter-spacing:.25em;text-transform:uppercase;color:rgba(248,245,240,.3);margin-top:.4rem;}
+
+.ing-list{display:flex;flex-direction:column;}
+.ing-row{
+  display:grid;grid-template-columns:50px 1fr auto;
+  align-items:center;gap:1.5rem;
+  padding:1.8rem 0;
+  border-bottom:1px solid rgba(248,245,240,.07);
+  transition:background .3s;
+}
+.ing-row:first-child{border-top:1px solid rgba(248,245,240,.07);}
+.ing-row:hover{background:rgba(196,168,130,.05);}
+.ing-idx{font-family:'Cormorant Garamond',serif;font-size:.8rem;color:var(--rg-l);text-align:center;}
+.ing-name{font-family:'Cormorant Garamond',serif;font-size:1.2rem;color:var(--cream);margin-bottom:.4rem;}
+.ing-desc{font-size:.6rem;letter-spacing:.08em;line-height:1.85;color:rgba(248,245,240,.42);}
+.ing-tag{
+  font-size:.5rem;letter-spacing:.15em;text-transform:uppercase;
+  color:var(--rg-l);border:1px solid rgba(196,168,130,.28);
+  padding:.28rem .65rem;white-space:nowrap;
+}
+
+/* ── BENEFITS ── */
+.benefits-section{padding:9rem 5rem;background:var(--ivory);}
+.ben-header{margin-bottom:5rem;}
+.ben-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:1.5px;background:rgba(196,168,130,.14);
+}
+.ben-cell{
+  background:var(--ivory);padding:3rem 2.5rem;
+  position:relative;overflow:hidden;
+  transition:background .4s,transform .35s;
+}
+.ben-cell:hover{background:var(--white);transform:scale(1.012);z-index:2;}
+.ben-cell::after{
+  content:'';
+  position:absolute;bottom:0;left:0;right:0;height:2px;
+  background:linear-gradient(to right,var(--rg),var(--rg-d));
+  transform:scaleX(0);transition:transform .4s;transform-origin:left;
+}
+.ben-cell:hover::after{transform:scaleX(1);}
+.ben-num{
+  position:absolute;top:1.8rem;right:2rem;
+  font-family:'Cormorant Garamond',serif;
+  font-size:4.5rem;font-weight:300;color:rgba(196,168,130,.1);line-height:1;
+}
+.ben-icon{margin-bottom:1.8rem;}
+.ben-title{font-family:'Cormorant Garamond',serif;font-size:1.35rem;color:var(--charcoal);margin-bottom:1rem;}
+.ben-desc{font-size:.64rem;letter-spacing:.08em;line-height:2.05;color:var(--muted);}
+
+/* ── HOW TO USE ── */
+.howto-section{
+  padding:9rem 5rem;
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:7rem;align-items:center;
+}
+.howto-steps{display:flex;flex-direction:column;}
+.h-step{
+  display:grid;grid-template-columns:58px 1fr;
+  gap:2rem;padding:2rem 0;
+  border-bottom:1px solid rgba(196,168,130,.15);
+  transition:padding-left .3s;cursor:default;
+}
+.h-step:first-child{border-top:1px solid rgba(196,168,130,.15);}
+.h-step:hover{padding-left:.6rem;}
+.h-circle{
+  width:52px;height:52px;border-radius:50%;
+  border:1px solid rgba(196,168,130,.4);
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;
+  font-family:'Cormorant Garamond',serif;font-size:1.25rem;color:var(--rg);
+  transition:background .3s,color .3s;
+}
+.h-step:hover .h-circle{background:var(--rg);color:var(--white);}
+.h-title{font-family:'Cormorant Garamond',serif;font-size:1.2rem;color:var(--charcoal);margin-bottom:.5rem;}
+.h-desc{font-size:.63rem;letter-spacing:.09em;line-height:2;color:var(--muted);}
+.h-tip{
+  display:inline-block;margin-top:.6rem;
+  font-size:.52rem;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--rg);border-bottom:1px solid rgba(196,168,130,.4);padding-bottom:1px;
+}
+
+.howto-visual{position:relative;display:flex;align-items:center;justify-content:center;}
+.hv-bg{
+  position:absolute;inset:0;
+  background:linear-gradient(135deg,var(--silk) 0%,rgba(237,230,214,.5) 100%);
+}
+.hv-product{position:relative;z-index:2;padding:4rem 3rem;}
+.hv-product img{width:195px;filter:drop-shadow(0 30px 60px rgba(39,34,32,.2));}
+.hv-notes{
+  position:absolute;bottom:2.5rem;left:0;right:0;
+  display:flex;justify-content:center;gap:.8rem;flex-wrap:wrap;z-index:3;
+}
+.hv-note{
+  font-size:.5rem;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--rg-d);background:rgba(255,255,255,.88);
+  border:1px solid rgba(196,168,130,.3);padding:.32rem .85rem;
+  backdrop-filter:blur(6px);
+}
+
+/* ── SKIN TYPES ── */
+.skin-section{padding:9rem 5rem;background:var(--charcoal);color:var(--cream);}
+.skin-section .s-lbl{color:var(--rg-l);}
+.skin-section .s-lbl::before{background:var(--rg-l);}
+.skin-section .s-title{color:var(--cream);margin-bottom:1rem;}
+.skin-section .s-title em{color:var(--rg-l);}
+.skin-intro{font-size:.68rem;letter-spacing:.1em;line-height:2.1;color:rgba(248,245,240,.5);max-width:560px;margin-bottom:4.5rem;}
+.skin-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.5px;background:rgba(196,168,130,.12);}
+.skin-card{background:var(--charcoal);padding:2.8rem 2rem;border:1px solid rgba(196,168,130,.07);transition:background .4s;}
+.skin-card:hover{background:#302C28;}
+.skin-icon{margin-bottom:1.5rem;}
+.skin-name{font-family:'Cormorant Garamond',serif;font-size:1.2rem;color:var(--cream);margin-bottom:.8rem;}
+.skin-note{font-size:.6rem;letter-spacing:.08em;line-height:1.95;color:rgba(248,245,240,.42);}
+.skin-fit{
+  margin-top:1.2rem;display:inline-block;
+  font-size:.5rem;letter-spacing:.2em;text-transform:uppercase;
+  color:#3DAA6A;border:1px solid rgba(61,170,106,.38);padding:.28rem .75rem;
+}
+
+/* ── REVIEWS ── */
+.reviews-section{padding:9rem 5rem;}
+.reviews-header{margin-bottom:5rem;}
+.reviews-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem;}
+.rv-card{
+  padding:3rem;background:var(--white);
+  border:1px solid rgba(196,168,130,.14);
+  position:relative;transition:box-shadow .4s,transform .4s;
+}
+.rv-card:hover{box-shadow:0 32px 80px rgba(39,34,32,.08);transform:translateY(-5px);}
+.rv-card::before{
+  content:'\201C';
+  font-family:'Cormorant Garamond',serif;
+  font-size:7rem;color:rgba(196,168,130,.1);
+  position:absolute;top:.2rem;left:1.5rem;line-height:1;
+}
+.rv-stars{margin-bottom:.8rem;}
+.rv-stars span{color:var(--rg);font-size:.72rem;}
+.rv-text{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.06rem;font-style:italic;font-weight:300;
+  color:var(--charcoal);line-height:1.78;margin-bottom:2.2rem;
+  position:relative;z-index:1;
+}
+.rv-foot{display:flex;align-items:center;gap:1rem;}
+.rv-av{
+  width:40px;height:40px;border-radius:50%;
+  background:rgba(196,168,130,.18);
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Cormorant Garamond',serif;font-size:1rem;color:var(--rg-d);flex-shrink:0;
+}
+.rv-name{font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;color:var(--charcoal);margin-bottom:.2rem;}
+.rv-skin{font-size:.56rem;letter-spacing:.1em;color:var(--muted);}
+
+/* ── PURCHASE ── */
+.purchase-section{
+  padding:9rem 5rem;background:var(--silk);
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:6rem;align-items:center;
+}
+.purchase-left .s-title{margin-bottom:2rem;}
+.price-wrap{margin:2.5rem 0;}
+.price-lbl{font-size:.55rem;letter-spacing:.3em;text-transform:uppercase;color:var(--muted);margin-bottom:.5rem;}
+.price-num{font-family:'Cormorant Garamond',serif;font-size:3.2rem;font-weight:300;color:var(--charcoal);}
+.price-size{font-size:.58rem;letter-spacing:.18em;color:var(--muted);margin-top:.35rem;}
+.pfeatures{margin:2rem 0 3rem;display:flex;flex-direction:column;gap:.9rem;}
+.pf{display:flex;align-items:center;gap:1rem;}
+.pf-dot{width:5px;height:5px;border-radius:50%;background:var(--rg);flex-shrink:0;}
+.pf-txt{font-size:.64rem;letter-spacing:.09em;color:var(--mid);}
+.purchase-btns{display:flex;gap:1rem;}
+.btn-buy{
+  flex:1;padding:1.2rem;background:var(--charcoal);color:var(--cream);
+  font-size:.6rem;letter-spacing:.3em;text-transform:uppercase;
+  border:none;cursor:pointer;transition:background .4s;text-align:center;
+  text-decoration:none;display:block;
+}
+.btn-buy:hover{background:var(--rg);}
+.btn-save{
+  padding:1.2rem 1.6rem;border:1px solid rgba(196,168,130,.5);
+  color:var(--rg-d);font-size:.6rem;letter-spacing:.2em;
+  background:transparent;cursor:pointer;transition:all .4s;
+}
+.btn-save:hover{background:var(--rg);color:var(--white);border-color:var(--rg);}
+
+.purchase-right{display:flex;align-items:center;justify-content:center;}
+.pp-stage{position:relative;width:340px;height:440px;display:flex;align-items:center;justify-content:center;}
+.pp-glow{
+  position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+  width:300px;height:300px;border-radius:50%;
+  background:radial-gradient(ellipse,rgba(196,168,130,.25) 0%,transparent 70%);
+}
+.pp-ring{
+  position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+  width:260px;height:260px;border-radius:50%;
+  border:1px solid rgba(196,168,130,.3);
+}
+.pp-stage img{position:relative;z-index:3;width:210px;filter:drop-shadow(0 30px 60px rgba(39,34,32,.2));}
+
+/* ── FAQ ── */
+.faq-section{padding:9rem 5rem;max-width:920px;margin:0 auto;}
+.faq-list{margin-top:4rem;}
+.faq-item{border-bottom:1px solid rgba(196,168,130,.2);padding:2.2rem 0;cursor:pointer;}
+.faq-item:first-child{border-top:1px solid rgba(196,168,130,.2);}
+.faq-q{display:flex;justify-content:space-between;align-items:center;gap:2rem;}
+.faq-q-txt{font-family:'Cormorant Garamond',serif;font-size:1.18rem;color:var(--charcoal);font-weight:400;}
+.faq-arr{
+  width:28px;height:28px;border:1px solid rgba(196,168,130,.4);
+  display:flex;align-items:center;justify-content:center;
+  flex-shrink:0;color:var(--rg);font-size:.95rem;
+  transition:transform .35s,background .3s,color .3s;
+}
+.faq-item.open .faq-arr{transform:rotate(45deg);background:var(--rg);color:var(--white);}
+.faq-a{
+  font-size:.66rem;letter-spacing:.09em;line-height:2.1;
+  color:var(--muted);max-height:0;overflow:hidden;
+  transition:max-height .5s ease,margin .4s;
+}
+.faq-item.open .faq-a{max-height:200px;margin-top:1.2rem;}
+
+/* ── FOOTER ── */
+footer{background:#1A1714;color:rgba(248,245,240,.32);padding:5.5rem 5rem 3rem;}
+.footer-top{
+  display:grid;grid-template-columns:2fr 1fr 1fr;
+  gap:4rem;padding-bottom:4rem;
+  border-bottom:1px solid rgba(248,245,240,.06);
+}
+.f-logo{font-family:'Cormorant Garamond',serif;font-size:1.55rem;font-weight:500;letter-spacing:.18em;color:rgba(248,245,240,.8);margin-bottom:.3rem;}
+.f-logo span{color:var(--rg-l);}
+.f-tagline{font-size:.48rem;letter-spacing:.45em;text-transform:uppercase;color:rgba(248,245,240,.28);margin-bottom:1.5rem;}
+.f-about{font-size:.62rem;letter-spacing:.09em;line-height:2.1;margin-bottom:2rem;}
+.f-social{display:flex;gap:1rem;}
+.fsoc{
+  width:34px;height:34px;border:1px solid rgba(196,168,130,.18);
+  display:flex;align-items:center;justify-content:center;
+  color:rgba(248,245,240,.35);font-size:.62rem;text-decoration:none;
+  transition:border-color .3s,color .3s;
+}
+.fsoc:hover{border-color:var(--rg-l);color:var(--rg-l);}
+.f-col-title{font-size:.54rem;letter-spacing:.38em;text-transform:uppercase;color:var(--rg-l);margin-bottom:1.8rem;}
+.f-links{list-style:none;display:flex;flex-direction:column;gap:.9rem;}
+.f-links a{font-size:.62rem;letter-spacing:.1em;color:rgba(248,245,240,.32);text-decoration:none;transition:color .3s;}
+.f-links a:hover{color:var(--rg-l);}
+.footer-bottom{padding-top:2.5rem;display:flex;justify-content:space-between;align-items:center;}
+.f-copy{font-size:.54rem;letter-spacing:.15em;}
+.f-kana{font-family:'Cormorant Garamond',serif;font-size:1.6rem;color:rgba(248,245,240,.06);}
+
+/* ── SCROLL FADE ── */
+.fade-up{opacity:0;transform:translateY(28px);transition:opacity .85s ease,transform .85s ease;}
+.fade-up.visible{opacity:1;transform:none;}
+
+/* ── RESPONSIVE ── */
+@media(max-width:1080px){
+  nav{padding:1.2rem 3rem;}
+  .hero,.intro-section,.howto-section,.purchase-section{grid-template-columns:1fr;padding-left:3rem;padding-right:3rem;}
+  .hero{padding-top:9rem;}
+  .hero-right,.intro-right,.purchase-right{display:none;}
+  .ing-inner{grid-template-columns:1fr;gap:3.5rem;padding:0 3rem;}
+  .ing-section{padding:7rem 5rem;}
+  .ben-grid{grid-template-columns:1fr 1fr;}
+  .skin-grid{grid-template-columns:1fr 1fr;}
+  .reviews-grid{grid-template-columns:1fr;}
+  .footer-top{grid-template-columns:1fr;gap:2.5rem;}
+}
+@media(max-width:640px){
+  nav{padding:1rem 1.5rem;}
+  .nav-links,.nav-pill{display:none;}
+  .hero,.intro-section,.ing-section,.benefits-section,.howto-section,
+  .skin-section,.reviews-section,.purchase-section,.faq-section,footer{padding-left:1.5rem;padding-right:1.5rem;}
+  .ben-grid,.skin-grid{grid-template-columns:1fr;}
+  .hero-bg-text{display:none;}
+  .big-stats{gap:2rem;}
+}
+</style>
+</head>
+<body>
+
+<!-- ══════════════════════════════ NAV ══════════════════════════════ -->
+<nav>
+  <a href="#" class="nav-brand">
+    <div class="nav-name">Musang<span>care</span></div>
+    <div class="nav-tagline">Skincare Terpercaya · Jakarta</div>
+  </a>
+  <div class="nav-links">
+    <a href="#produk">Produk</a>
+    <a href="#formula">Formula</a>
+    <a href="#pemakaian">Cara Pakai</a>
+    <a href="#ulasan">Ulasan</a>
+    <a href="#beli">Beli</a>
+  </div>
+  <div class="nav-pill">Produk Original</div>
+</nav>
+
+<!-- ══════════════════════════════ HERO ══════════════════════════════ -->
+<section class="hero">
+  <div class="hero-bg-wash"></div>
+  <div class="hero-bg-text">極潤</div>
+
+  <div class="hero-left fade-up">
+    <div class="eyebrow">
+      <div class="eyebrow-line"></div>
+      <span class="eyebrow-txt">肌研 · 極潤 Gokujyun — Musangcare</span>
+    </div>
+    <h1 class="hero-title">
+      Satu Produk.<br>
+      <em>Seribu</em><br>
+      Manfaat.
+    </h1>
+    <p class="hero-sub">Hada Labo Gokujyun Ultimate Moisturizing Lotion</p>
+    <div class="hero-badges">
+      <span class="badge">No Added Fragrance</span>
+      <span class="badge">No Colorant</span>
+      <span class="badge">No Alcohol</span>
+      <span class="badge">Dermatologist Tested</span>
+    </div>
+    <p class="hero-desc">
+      Kami di Musangcare percaya bahwa kulit sehat tidak butuh banyak produk —
+      hanya produk yang tepat. Itulah mengapa kami memilih Hada Labo Gokujyun
+      sebagai satu-satunya andalan toko kami. Formula 3 jenis Hyaluronic Acid
+      yang terbukti secara klinis menghidrasi kulit dari lapisan terdalam.
+    </p>
+    <div class="hero-cta">
+      <a href="#beli" class="btn-dark">Beli Sekarang</a>
+      <a href="#formula" class="btn-ghost">Lihat Formula</a>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="stage">
+      <div class="stage-glow"></div>
+      <div class="stage-ring"></div>
+      <div class="stage-ring2"></div>
+      <div class="product-float">
+        <img src="https://images.tokopedia.net/img/cache/500-square/VqbcmM/2021/3/17/bd885c87-e811-4d14-9b1d-8e2dd8117794.jpg"
+             alt="Hada Labo Gokujyun Ultimate Moisturizing Lotion"
+             onerror="this.onerror=null;this.style.opacity='0.5'">
+      </div>
+      <div class="fbadge fb1">
+        <div class="fb-lbl">Formula Utama</div>
+        <div class="fb-val">3× Hyaluronic Acid</div>
+      </div>
+      <div class="fbadge fb2">
+        <div class="fb-lbl">Cocok untuk</div>
+        <div class="fb-val">Dry – Normal Skin</div>
+      </div>
+      <div class="fbadge fb3">
+        <div class="fb-lbl">Made in</div>
+        <div class="fb-val">Japan 🇯🇵</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-bar">
+  <div class="marquee-track">
+    <span>Musangcare</span><span class="gem">◆</span>
+    <span>Hada Labo Gokujyun</span><span class="gem">◆</span>
+    <span>3 Types Hyaluronic Acid</span><span class="gem">◆</span>
+    <span>Ultimate Moisturizing</span><span class="gem">◆</span>
+    <span>Made in Japan</span><span class="gem">◆</span>
+    <span>No Fragrance · No Alcohol</span><span class="gem">◆</span>
+    <span>Dermatologist Tested</span><span class="gem">◆</span>
+    <span>Dry &amp; Normal Skin</span><span class="gem">◆</span>
+    <span>Musangcare</span><span class="gem">◆</span>
+    <span>Hada Labo Gokujyun</span><span class="gem">◆</span>
+    <span>3 Types Hyaluronic Acid</span><span class="gem">◆</span>
+    <span>Ultimate Moisturizing</span><span class="gem">◆</span>
+    <span>Made in Japan</span><span class="gem">◆</span>
+    <span>No Fragrance · No Alcohol</span><span class="gem">◆</span>
+    <span>Dermatologist Tested</span><span class="gem">◆</span>
+    <span>Dry &amp; Normal Skin</span><span class="gem">◆</span>
+  </div>
+</div>
+
+<!-- ══════════════════════════════ PRODUCT INTRO ══════════════════════════════ -->
+<section class="intro-section" id="produk">
+  <div class="intro-left fade-up">
+    <div class="s-lbl">Kenali Produk Kami</div>
+    <h2 class="s-title">Hada Labo<br><em>Gokujyun</em><br>Ultimate Lotion</h2>
+    <p class="intro-p" style="margin-top:2.2rem;">
+      Musangcare hadir dengan satu misi: menghadirkan produk skincare terbaik
+      yang benar-benar bekerja. Pilihan kami jatuh pada Hada Labo Gokujyun —
+      produk ikonis dari Jepang yang telah dipercaya jutaan perempuan Asia
+      selama lebih dari dua dekade.
+    </p>
+    <p class="intro-p">
+      "Gokujyun" dalam bahasa Jepang berarti <em style="font-style:italic;color:var(--rg-d);">kelembapan tertinggi</em>.
+      Bukan sekadar nama — ini adalah janji yang dipegang teguh dalam setiap
+      tetes formulanya.
+    </p>
+    <p class="intro-p">
+      Produk ini diformulasikan tanpa pewangi, tanpa pewarna buatan, dan
+      tanpa alkohol — aman untuk kulit sensitif sekalipun, dan telah diuji
+      secara dermatologis.
+    </p>
+    <div class="spec-grid">
+      <div class="spec">
+        <div class="spec-k">Nama Produk</div>
+        <div class="spec-v">Gokujyun Ultimate Moisturizing Lotion</div>
+      </div>
+      <div class="spec">
+        <div class="spec-k">Brand</div>
+        <div class="spec-v">Hada Labo (肌研)</div>
+      </div>
+      <div class="spec">
+        <div class="spec-k">Negara Asal</div>
+        <div class="spec-v">Japan 🇯🇵</div>
+      </div>
+      <div class="spec">
+        <div class="spec-k">Jenis Kulit</div>
+        <div class="spec-v">Dry – Normal Skin</div>
+      </div>
+      <div class="spec">
+        <div class="spec-k">Volume</div>
+        <div class="spec-v">100 mL / 170 mL / 400 mL</div>
+      </div>
+      <div class="spec">
+        <div class="spec-k">Kandungan Utama</div>
+        <div class="spec-v">3 Jenis Hyaluronic Acid</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="intro-right fade-up">
+    <div class="intro-product-box">
+      <div class="ipb-bg"></div>
+      <div class="ipb-kana">極潤</div>
+      <div class="ipb-img">
+        <img src="https://images.tokopedia.net/img/cache/500-square/VqbcmM/2021/3/17/bd885c87-e811-4d14-9b1d-8e2dd8117794.jpg"
+             alt="Hada Labo Gokujyun"
+             onerror="this.onerror=null;this.style.opacity='0.5'">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════ INGREDIENTS ══════════════════════════════ -->
+<section class="ing-section" id="formula">
+  <div class="ing-inner">
+    <div class="ing-left fade-up">
+      <div class="s-lbl">Keunggulan Formula</div>
+      <h2 class="s-title">Triple<br><em>Hyaluronic Acid</em><br>Technology</h2>
+      <p class="ing-lead">
+        Rahasia Hada Labo Gokujyun terletak pada kombinasi 3 jenis
+        Hyaluronic Acid yang bekerja di lapisan kulit berbeda secara
+        bersamaan — memberikan hidrasi menyeluruh yang tidak bisa
+        dicapai oleh satu jenis HA tunggal.
+      </p>
+      <div class="big-stats">
+        <div>
+          <div class="bsn">3×</div>
+          <div class="bsl">Jenis Hyaluronic Acid</div>
+        </div>
+        <div>
+          <div class="bsn">98%</div>
+          <div class="bsl">Kepuasan Pengguna</div>
+        </div>
+        <div>
+          <div class="bsn">20+</div>
+          <div class="bsl">Tahun Inovasi</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="ing-list fade-up">
+      <div class="ing-row">
+        <div class="ing-idx">01</div>
+        <div>
+          <div class="ing-name">Hyaluronic Acid</div>
+          <div class="ing-desc">
+            Molekul berukuran normal yang bekerja di lapisan luar kulit (epidermis).
+            Mampu menarik dan menyimpan air dari lingkungan sekitar hingga
+            1.000× beratnya sendiri — memberikan kelembapan instan sejak pemakaian pertama.
+          </div>
+        </div>
+        <div class="ing-tag">Lapisan Luar</div>
+      </div>
+      <div class="ing-row">
+        <div class="ing-idx">02</div>
+        <div>
+          <div class="ing-name">Super Hyaluronic Acid</div>
+          <div class="ing-desc">
+            Varian premium dengan kemampuan menyimpan air 2× lebih tinggi
+            dari Hyaluronic Acid biasa. Membentuk lapisan pelindung halus
+            di permukaan kulit yang mencegah penguapan kelembapan.
+          </div>
+        </div>
+        <div class="ing-tag">Perlindungan</div>
+      </div>
+      <div class="ing-row">
+        <div class="ing-idx">03</div>
+        <div>
+          <div class="ing-name">Nano Hyaluronic Acid</div>
+          <div class="ing-desc">
+            Diformulasikan dalam partikel nano yang mampu menembus
+            hingga lapisan dermis — lapisan terdalam kulit. Inilah yang
+            membuat Gokujyun berbeda: hidrasi yang benar-benar dari dalam.
+          </div>
+        </div>
+        <div class="ing-tag">Lapisan Dalam</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════ BENEFITS ══════════════════════════════ -->
+<section class="benefits-section" id="manfaat">
+  <div class="ben-header fade-up">
+    <div class="s-lbl">Manfaat Nyata</div>
+    <h2 class="s-title">Apa yang Akan Anda <em>Rasakan</em></h2>
+  </div>
+  <div class="ben-grid">
+    <div class="ben-cell fade-up">
+      <div class="ben-num">01</div>
+      <div class="ben-icon">
+        <svg width="42" height="42" viewBox="0 0 42 42" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="21" cy="21" r="20" stroke="#C4A882" stroke-width="1"/>
+          <path d="M21 10 Q14 18 14 24 Q14 31 21 33 Q28 31 28 24 Q28 18 21 10Z" fill="rgba(196,168,130,0.2)" stroke="#C4A882" stroke-width="1"/>
+          <circle cx="21" cy="27" r="3" fill="rgba(196,168,130,0.4)"/>
+        </svg>
+      </div>
+      <h3 class="ben-title">Hidrasi Instan & Mendalam</h3>
+      <p class="ben-desc">Sejak pemakaian pertama, kulit terasa lembap dan kenyal. Seiring pemakaian rutin, kelembapan semakin bertahan lama karena lapisan dermal yang terhidrasi dengan baik.</p>
+    </div>
+    <div class="ben-cell fade-up">
+      <div class="ben-num">02</div>
+      <div class="ben-icon">
+        <svg width="42" height="42" viewBox="0 0 42 42" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="21" cy="21" r="20" stroke="#C4A882" stroke-width="1"/>
+          <path d="M13 21 Q21 10 29 21 Q21 32 13 21Z" fill="rgba(196,168,130,0.15)" stroke="#C4A882" stroke-width="1"/>
+          <circle cx="21" cy="21" r="4" fill="rgba(196,168,130,0.5)"/>
+        </svg>
+      </div>
+      <h3 class="ben-title">Tekstur Kulit Halus & Merata</h3>
+      <p class="ben-desc">Hyaluronic Acid yang mengisi ruang antar sel kulit menjadikan permukaan kulit lebih halus, merata, dan cerah alami — tanpa pemutih buatan.</p>
+    </div>
+    <div class="ben-cell fade-up">
+      <div class="ben-num">03</div>
+      <div class="ben-icon">
+        <svg width="42" height="42" viewBox="0 0 42 42" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="21" cy="21" r="20" stroke="#C4A882" stroke-width="1"/>
+          <path d="M12 26 Q21 14 30 26" stroke="#C4A882" stroke-width="1" fill="none" stroke-linecap="round"/>
+          <ellipse cx="21" cy="29" rx="9" ry="4" fill="rgba(196,168,130,0.2)" stroke="#C4A882" stroke-width="0.8"/>
+        </svg>
+      </div>
+      <h3 class="ben-title">Meresap Cepat, Tidak Lengket</h3>
+      <p class="ben-desc">Formula lotion ringan yang langsung meresap dalam hitungan detik. Tidak meninggalkan rasa lengket atau berminyak — nyaman dipakai kapan saja.</p>
+    </div>
+    <div class="ben-cell fade-up">
+      <div class="ben-num">04</div>
+      <div class="ben-icon">
+        <svg width="42" height="42" viewBox="0 0 42 42" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="21" cy="21" r="20" stroke="#C4A882" stroke-width="1"/>
+          <rect x="15" y="14" width="12" height="15" rx="3" fill="rgba(196,168,130,0.15)" stroke="#C4A882" stroke-width="1"/>
+          <path d="M18 20 L21 23 L25 18" stroke="#C4A882" stroke-width="1.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <h3 class="ben-title">Aman untuk Kulit Sensitif</h3>
+      <p class="ben-desc">Tanpa pewangi, tanpa pewarna, dan tanpa alkohol. Formula yang bersih ini aman bahkan untuk kulit paling sensitif sekalipun, dan telah diuji oleh dermatologis.</p>
+    </div>
+    <div class="ben-cell fade-up">
+      <div class="ben-num">05</div>
+      <div class="ben-icon">
+        <svg width="42" height="42" viewBox="0 0 42 42" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="21" cy="21" r="20" stroke="#C4A882" stroke-width="1"/>
+          <circle cx="21" cy="21" r="8" fill="rgba(196,168,130,0.15)" stroke="#C4A882" stroke-width="1"/>
+          <circle cx="21" cy="21" r="3" fill="rgba(196,168,130,0.5)"/>
+          <path d="M21 9 L21 13 M21 29 L21 33 M9 21 L13 21 M29 21 L33 21" stroke="#C4A882" stroke-width="1" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <h3 class="ben-title">Kulit Lebih Kenyal & Elastis</h3>
+      <p class="ben-desc">Dengan hidrasi yang konsisten dari dalam ke luar, kulit kembali mendapatkan elastisitasnya. Tampak lebih muda, kenyal, dan penuh vitalitas.</p>
+    </div>
+    <div class="ben-cell fade-up">
+      <div class="ben-num">06</div>
+      <div class="ben-icon">
+        <svg width="42" height="42" viewBox="0 0 42 42" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="21" cy="21" r="20" stroke="#C4A882" stroke-width="1"/>
+          <path d="M15 21 Q21 12 27 21 Q21 30 15 21Z" fill="rgba(196,168,130,0.2)" stroke="#C4A882" stroke-width="1"/>
+          <path d="M18 21 Q21 16 24 21 Q21 26 18 21Z" fill="rgba(196,168,130,0.45)"/>
+        </svg>
+      </div>
+      <h3 class="ben-title">Memperkuat Barrier Kulit</h3>
+      <p class="ben-desc">Lapisan pelindung kulit yang terhidrasi dengan baik lebih mampu menangkal polutan, debu, dan iritan dari lingkungan luar — kulit lebih kuat dan sehat jangka panjang.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════ HOW TO USE ══════════════════════════════ -->
+<section class="howto-section" id="pemakaian">
+  <div class="fade-up">
+    <div class="s-lbl">Panduan Pemakaian</div>
+    <h2 class="s-title">Cara Pakai<br><em>yang Benar</em></h2>
+    <p style="font-size:.68rem;letter-spacing:.1em;line-height:2.1;color:var(--muted);max-width:400px;margin:2rem 0 3rem;">
+      Untuk mendapatkan hasil maksimal, ikuti langkah-langkah pemakaian berikut.
+      Konsistensi adalah kunci — gunakan pagi dan malam setiap hari.
+    </p>
+    <div class="howto-steps">
+      <div class="h-step">
+        <div class="h-circle">1</div>
+        <div>
+          <div class="h-title">Bersihkan Wajah</div>
+          <div class="h-desc">Cuci wajah dengan sabun muka yang lembut menggunakan air hangat. Bilas hingga bersih dan keringkan wajah dengan menepuk-nepuk lembut menggunakan handuk bersih.</div>
+          <div class="h-tip">Jangan menggosok wajah</div>
+        </div>
+      </div>
+      <div class="h-step">
+        <div class="h-circle">2</div>
+        <div>
+          <div class="h-title">Tuang ke Telapak Tangan</div>
+          <div class="h-desc">Tuang 2–3 tetes lotion ke telapak tangan. Untuk kulit sangat kering, dapat ditambah hingga 5–6 tetes. Gunakan teknik "7 skin method" untuk hidrasi berlapis ekstra.</div>
+          <div class="h-tip">Saat kulit masih sedikit lembap</div>
+        </div>
+      </div>
+      <div class="h-step">
+        <div class="h-circle">3</div>
+        <div>
+          <div class="h-title">Aplikasikan ke Seluruh Wajah</div>
+          <div class="h-desc">Tepuk-tepukkan lotion secara merata ke seluruh wajah dan leher menggunakan telapak tangan. Jangan digosok — biarkan meresap dengan sendirinya dalam 10–15 detik.</div>
+          <div class="h-tip">Gerak menepuk, bukan menggosok</div>
+        </div>
+      </div>
+      <div class="h-step">
+        <div class="h-circle">4</div>
+        <div>
+          <div class="h-title">Lanjutkan Pelembap (Opsional)</div>
+          <div class="h-desc">Untuk kulit kering, lanjutkan dengan krim atau pelembap untuk mengunci kelembapan yang sudah masuk. Di pagi hari, tutup dengan sunscreen untuk perlindungan UV.</div>
+          <div class="h-tip">Gunakan pagi &amp; malam hari</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="howto-visual fade-up">
+    <div class="hv-bg"></div>
+    <div class="hv-product">
+      <img src="https://images.tokopedia.net/img/cache/500-square/VqbcmM/2021/3/17/bd885c87-e811-4d14-9b1d-8e2dd8117794.jpg"
+           alt="Hada Labo Gokujyun"
+           onerror="this.onerror=null;this.style.opacity='0.5'">
+    </div>
+    <div class="hv-notes">
+      <span class="hv-note">No Fragrance</span>
+      <span class="hv-note">No Colorant</span>
+      <span class="hv-note">No Alcohol</span>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════ SKIN TYPES ══════════════════════════════ -->
+<section class="skin-section">
+  <div class="fade-up">
+    <div class="s-lbl">Jenis Kulit</div>
+    <h2 class="s-title">Cocok untuk <em>Siapa?</em></h2>
+    <p class="skin-intro">
+      Hada Labo Gokujyun dirancang khusus untuk kulit kering hingga normal,
+      namun berkat formulanya yang ringan dan bebas iritan, hampir semua jenis
+      kulit dapat merasakan manfaatnya.
+    </p>
+  </div>
+  <div class="skin-grid">
+    <div class="skin-card fade-up">
+      <div class="skin-icon">
+        <svg width="36" height="36" viewBox="0 0 36 36" fill="none">
+          <circle cx="18" cy="18" r="17" stroke="#C4A882" stroke-width="0.8"/>
+          <path d="M10 22 Q18 10 26 22" stroke="#C4A882" stroke-width="1" fill="none" stroke-linecap="round"/>
+          <ellipse cx="18" cy="25" rx="8" ry="4" fill="rgba(196,168,130,0.2)" stroke="#C4A882" stroke-width="0.8"/>
+        </svg>
+      </div>
+      <div class="skin-name">Kulit Kering</div>
+      <div class="skin-note">Pilihan utama. Formula kaya HA mengisi kekurangan kelembapan secara signifikan dan mengembalikan kelembutan kulit yang hilang.</div>
+      <div class="skin-fit">Sangat Direkomendasikan</div>
+    </div>
+    <div class="skin-card fade-up">
+      <div class="skin-icon">
+        <svg width="36" height="36" viewBox="0 0 36 36" fill="none">
+          <circle cx="18" cy="18" r="17" stroke="#C4A882" stroke-width="0.8"/>
+          <circle cx="18" cy="18" r="8" fill="rgba(196,168,130,0.15)" stroke="#C4A882" stroke-width="0.8"/>
+          <circle cx="18" cy="18" r="3" fill="rgba(196,168,130,0.4)"/>
+        </svg>
+      </div>
+      <div class="skin-name">Kulit Normal</div>
+      <div class="skin-note">Menjaga keseimbangan kelembapan yang sudah baik. Membantu mempertahankan kondisi kulit optimal dan mencegah dehidrasi.</div>
+      <div class="skin-fit">Sangat Direkomendasikan</div>
+    </div>
+    <div class="skin-card fade-up">
+      <div class="skin-icon">
+        <svg width="36" height="36" viewBox="0 0 36 36" fill="none">
+          <circle cx="18" cy="18" r="17" stroke="#C4A882" stroke-width="0.8"/>
+          <path d="M11 18 Q18 10 25 18 Q18 26 11 18Z" fill="rgba(196,168,130,0.15)" stroke="#C4A882" stroke-width="0.8"/>
+          <path d="M14 18 Q18 13 22 18 Q18 23 14 18Z" fill="rgba(196,168,130,0.35)"/>
+        </svg>
+      </div>
+      <div class="skin-name">Kulit Sensitif</div>
+      <div class="skin-note">Formula bebas pewangi, alkohol, dan pewarna menjadikannya pilihan aman. Menenangkan dan menghidrasi tanpa risiko iritasi.</div>
+      <div class="skin-fit">Direkomendasikan</div>
+    </div>
+    <div class="skin-card fade-up">
+      <div class="skin-icon">
+        <svg width="36" height="36" viewBox="0 0 36 36" fill="none">
+          <circle cx="18" cy="18" r="17" stroke="#C4A882" stroke-width="0.8"/>
+          <rect x="13" y="12" width="10" height="12" rx="2" fill="rgba(196,168,130,0.15)" stroke="#C4A882" stroke-width="0.8"/>
+          <path d="M15 17 L18 20 L22 15" stroke="#C4A882" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <div class="skin-name">Kulit Kombinasi</div>
+      <div class="skin-note">Dapat digunakan pada area kering wajah (pipi, sekitar mata). Tekstur ringan tidak memperparah area berminyak di zona T.</div>
+      <div class="skin-fit">Dapat Digunakan</div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════ REVIEWS ══════════════════════════════ -->
+<section class="reviews-section" id="ulasan">
+  <div class="reviews-header fade-up">
+    <div class="s-lbl">Testimoni Pelanggan</div>
+    <h2 class="s-title">Mereka Sudah Merasakan<br><em>Perbedaannya</em></h2>
+  </div>
+  <div class="reviews-grid">
+    <div class="rv-card fade-up">
+      <div class="rv-stars"><span>★★★★★</span></div>
+      <p class="rv-text">
+        Kulitku berubah drastis! Setelah 2 minggu pakai Hada Labo Gokujyun
+        dari Musangcare, kulit terasa lebih lembap dan kenyal. Bekas jerawat
+        juga memudar lebih cepat. Tidak menyangka efeknya secepat ini!
+      </p>
+      <div class="rv-foot">
+        <div class="rv-av">A</div>
+        <div>
+          <div class="rv-name">Anisa Rahayu</div>
+          <div class="rv-skin">Kulit kering · Jakarta · Pelanggan setia</div>
+        </div>
+      </div>
+    </div>
+    <div class="rv-card fade-up">
+      <div class="rv-stars"><span>★★★★★</span></div>
+      <p class="rv-text">
+        Saya skeptis awalnya karena harganya terjangkau, tapi ternyata
+        hasilnya premium banget. Teksturnya ringan, cepat meresap, dan kulit
+        saya yang sensitif tidak iritasi sama sekali. Order lagi pasti!
+      </p>
+      <div class="rv-foot">
+        <div class="rv-av">D</div>
+        <div>
+          <div class="rv-name">Dian Pratiwi</div>
+          <div class="rv-skin">Kulit sensitif · Bandung · Repeat order ke-3</div>
+        </div>
+      </div>
+    </div>
+    <div class="rv-card fade-up">
+      <div class="rv-stars"><span>★★★★★</span></div>
+      <p class="rv-text">
+        Produk original, pengiriman cepat, packaging aman. Toko Musangcare
+        terpercaya! Dan produknya sendiri sudah terbukti — kulit saya yang
+        tadinya kusam kini terasa jauh lebih hidup dan glowing.
+      </p>
+      <div class="rv-foot">
+        <div class="rv-av">R</div>
+        <div>
+          <div class="rv-name">Rina Kusuma</div>
+          <div class="rv-skin">Kulit normal · Surabaya · Pelanggan baru</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════ PURCHASE ══════════════════════════════ -->
+<section class="purchase-section" id="beli">
+  <div class="purchase-left fade-up">
+    <div class="s-lbl">Beli di Musangcare</div>
+    <h2 class="s-title">Dapatkan<br><em>Produknya</em><br>Sekarang</h2>
+    <div class="price-wrap">
+      <div class="price-lbl">Harga</div>
+      <div class="price-num">Rp 89.000</div>
+      <div class="price-size">100 mL · Stok tersedia</div>
+    </div>
+    <div class="pfeatures">
+      <div class="pf"><div class="pf-dot"></div><div class="pf-txt">Produk 100% original — bukan KW atau refill</div></div>
+      <div class="pf"><div class="pf-dot"></div><div class="pf-txt">Pengiriman ke seluruh Indonesia</div></div>
+      <div class="pf"><div class="pf-dot"></div><div class="pf-txt">Kemasan aman & rapi, dijamin tidak bocor</div></div>
+      <div class="pf"><div class="pf-dot"></div><div class="pf-txt">Garansi keaslian produk dari Musangcare</div></div>
+      <div class="pf"><div class="pf-dot"></div><div class="pf-txt">Tersedia ukuran 100 mL, 170 mL, dan 400 mL</div></div>
+    </div>
+    <div class="purchase-btns">
+      <a href="#" class="btn-buy">Pesan via WhatsApp</a>
+      <button class="btn-save">♡ Simpan</button>
+    </div>
+  </div>
+
+  <div class="purchase-right">
+    <div class="pp-stage">
+      <div class="pp-glow"></div>
+      <div class="pp-ring"></div>
+      <img src="https://www.hadaresearch.com/img/produk/HL-Gokujyun-Ultimate-Moisturizing-Lotion-170ml.png"
+           alt="Hada Labo Gokujyun"
+           onerror="this.src='https://images.tokopedia.net/img/cache/500-square/VqbcmM/2021/3/17/bd885c87-e811-4d14-9b1d-8e2dd8117794.jpg'">
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════ FAQ ══════════════════════════════ -->
+<section class="faq-section">
+  <div class="fade-up">
+    <div class="s-lbl">Pertanyaan Umum</div>
+    <h2 class="s-title">Ada yang Ingin <em>Ditanyakan?</em></h2>
+  </div>
+  <div class="faq-list">
+    <div class="faq-item">
+      <div class="faq-q">
+        <span class="faq-q-txt">Apakah produk yang dijual di Musangcare original?</span>
+        <div class="faq-arr">+</div>
+      </div>
+      <div class="faq-a">Ya, 100%. Musangcare hanya menjual produk Hada Labo Gokujyun original yang bersumber dari distributor resmi. Setiap produk memiliki segel keamanan yang utuh dan dapat dicek keasliannya. Kami berkomitmen untuk tidak pernah menjual produk palsu atau refill.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">
+        <span class="faq-q-txt">Berapa lama hasil terlihat setelah pemakaian?</span>
+        <div class="faq-arr">+</div>
+      </div>
+      <div class="faq-a">Banyak pelanggan merasakan kelembapan instan sejak pemakaian pertama. Untuk hasil yang lebih signifikan — seperti peningkatan tekstur dan elastisitas kulit — biasanya terlihat setelah 2–4 minggu pemakaian rutin dua kali sehari (pagi dan malam).</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">
+        <span class="faq-q-txt">Apakah aman untuk kulit berjerawat atau sensitif?</span>
+        <div class="faq-arr">+</div>
+      </div>
+      <div class="faq-a">Ya. Formula Hada Labo Gokujyun bebas dari pewangi, pewarna buatan, dan alkohol — tiga iritan yang paling umum menyebabkan masalah pada kulit sensitif dan berjerawat. Produk ini juga non-comedogenic dan telah diuji oleh dermatologis.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">
+        <span class="faq-q-txt">Tersedia ukuran apa saja dan berapa harganya?</span>
+        <div class="faq-arr">+</div>
+      </div>
+      <div class="faq-a">Musangcare menyediakan tiga pilihan ukuran: 100 mL (Rp 89.000), 170 mL (Rp 115.000), dan 400 mL (Rp 185.000) untuk ukuran refill. Hubungi kami via WhatsApp untuk ketersediaan stok terkini dan penawaran khusus.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">
+        <span class="faq-q-txt">Bagaimana cara pemesanan dan pengiriman?</span>
+        <div class="faq-arr">+</div>
+      </div>
+      <div class="faq-a">Pemesanan dapat dilakukan langsung melalui WhatsApp Musangcare. Kami melayani pengiriman ke seluruh Indonesia melalui berbagai ekspedisi (JNE, J&T, SiCepat, Anteraja). Pesanan dikemas dengan aman menggunakan bubble wrap dan kardus untuk memastikan produk sampai dalam kondisi sempurna.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════ FOOTER ══════════════════════════════ -->
+<footer>
+  <div class="footer-top">
+    <div>
+      <div class="f-logo">Musang<span>care</span></div>
+      <div class="f-tagline">Skincare Terpercaya · Jakarta · Since 2022</div>
+      <p class="f-about">
+        Musangcare adalah toko skincare yang fokus pada satu produk —
+        Hada Labo Gokujyun Ultimate Moisturizing Lotion. Pilihan kami
+        didasari keyakinan bahwa produk terbaik tidak perlu banyak,
+        cukup yang tepat dan terbukti.
+      </p>
+      <div class="f-social">
+        <a href="#" class="fsoc">IG</a>
+        <a href="#" class="fsoc">WA</a>
+        <a href="#" class="fsoc">TK</a>
+        <a href="#" class="fsoc">SP</a>
+      </div>
+    </div>
+    <div>
+      <div class="f-col-title">Informasi Produk</div>
+      <ul class="f-links">
+        <li><a href="#produk">Tentang Produk</a></li>
+        <li><a href="#formula">Formula & Bahan</a></li>
+        <li><a href="#pemakaian">Cara Pemakaian</a></li>
+        <li><a href="#ulasan">Ulasan Pelanggan</a></li>
+        <li><a href="#beli">Harga & Pemesanan</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="f-col-title">Hubungi Kami</div>
+      <ul class="f-links">
+        <li><a href="#">WhatsApp</a></li>
+        <li><a href="#">Instagram @musangcare</a></li>
+        <li><a href="#">Tokopedia</a></li>
+        <li><a href="#">Shopee</a></li>
+        <li><a href="#">Email Kami</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span class="f-copy">© 2024 Musangcare · Semua hak dilindungi · Produk original terjamin</span>
+    <span class="f-kana">極潤</span>
+  </div>
+</footer>
+
+<script>
+// scroll fade
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible'); });
+}, {threshold: 0.1});
+document.querySelectorAll('.fade-up').forEach(el => obs.observe(el));
+
+// stagger child cards
+document.querySelectorAll('.ben-cell,.skin-card,.rv-card').forEach((el,i) => {
+  el.style.transitionDelay = (i % 3) * 0.1 + 's';
+});
+
+// faq accordion
+document.querySelectorAll('.faq-item').forEach(item => {
+  item.addEventListener('click', () => {
+    const wasOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+    if(!wasOpen) item.classList.add('open');
+  });
+});
+
+// save btn
+document.querySelector('.btn-save').addEventListener('click', function(){
+  const saved = this.textContent === '♡ Simpan';
+  this.textContent = saved ? '♥ Tersimpan' : '♡ Simpan';
+  this.style.color = saved ? 'var(--rg)' : '';
+  this.style.borderColor = saved ? 'var(--rg)' : '';
+});
+</script>
+</body>
+</html>
